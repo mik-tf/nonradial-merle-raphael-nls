@@ -1,0 +1,9 @@
+d=12 ground state: u(0)=Q(0)^(4/d) in [0x1.8583c4e32edf8p+4, 0x1.8583c4e33005ep+4] ~ 24.344670188364, width 1.67e-11
+  L1 l=0: R=45.6875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-2.0422687,-2.0422601] K12=[2.1500857,2.1501188] K22=[-5.8681832,-5.8680024] det=[7.3609766,7.3615376] ratio K11 2.4e+05 det 1.3e+04  OK
+  L1 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-24.878312,-24.878241] |K|/width 3.5e+05  OK
+  L1 l=2: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-3530.6496,-3530.6316] |K|/width 2e+05  OK
+  L1 l=3: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[16.667811,16.668206] K12=[-142.88686,-142.88662] K22=[847.91432,847.9161] det=[-6283.7762,-6283.3467] K(al,1)=[-377.00068,-376.96599] al=8.573 ratio 1.1e+04  OK
+  L2 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-302.24839,-302.24745] |K|/width 3.2e+05  OK
+  L2 l=2: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+CERTIFIED d=12: Spectral Property with the quadrupole condition holds with delta = 1/500, in [0x1.0624dd2f1a9fbp-9,0x1.0624dd2f1a9fcp-9] (L1 l >= 4 and L2 l >= 3 follow)

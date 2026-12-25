@@ -1,0 +1,16 @@
+caught delta_too_big O0 [11 1 2], control [11 1 100] certifies
+caught delta_too_big O2 [11 1 2], control [11 1 100] certifies
+caught dimension_13 O0 [13 1 1000000], control [12 1 1000000] certifies
+caught dimension_13 O2 [13 1 1000000], control [12 1 1000000] certifies
+caught flush_to_zero O0 [11 1 100], control [11 1 100] certifies
+caught flush_to_zero O2 [11 1 100], control [11 1 100] certifies
+caught mode_lost O0 [11 1 100], control [11 1 100] certifies
+caught mode_lost O2 [11 1 100], control [11 1 100] certifies
+caught no_gradient O0 [11 1 100], control [11 1 100] certifies
+caught no_gradient O2 [11 1 100], control [11 1 100] certifies
+caught no_quadrupole O0 [11 1 100], control [11 1 100] certifies
+caught no_quadrupole O2 [11 1 100], control [11 1 100] certifies
+caught round_down O0 [11 1 100], control [11 1 100] certifies
+caught round_down O2 [11 1 100], control [11 1 100] certifies
+caught round_nearest O0 [11 1 100], control [11 1 100] certifies
+caught round_nearest O2 [11 1 100], control [11 1 100] certifies

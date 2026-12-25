@@ -1,0 +1,108 @@
+Audit of residual risks, 2026-12-25
+
+Three risks were left open by the review rounds: a printed digit could be rounded the wrong way,
+a damaged version could be refused for the wrong reason, and a statement could fail at the edge
+of its hypotheses. Each was tested.
+
+1. PRINTED DIGITS (code/check_numbers.py full; code/crosscheck.sh)
+   91 checks, 0 failures. The certificate prints lower end points rounded down and upper end points
+   rounded up. The multiple-precision comparison is now strict, without rounding slack:
+   18 quantities for d = 11 and 18 for d = 12, 0 violations (results/crosscheck_mpmath.txt).
+   Found and corrected: u(0) for d = 11 was printed as 22.36733886 in paper.md. The value is
+   22.36733886576..., so it rounds to 22.36733887. No statement or certificate uses this decimal.
+
+2. DAMAGED VERSIONS WITH CONTROLS (code/sabotage.sh, results/sabotage.txt)
+   Eight damaged versions at -O0 and -O2, 16 of 16 caught, each at the check named for it.
+   Beside each, the undamaged control was run and certified. A build error or a timeout does not
+   count as a catch.
+
+3. SCAN AT THE EDGES OF THE HYPOTHESES (code/boundary_scan.py)
+   9247 points, 0 failures. This is floating-point evidence, not proof. The total is over all
+   statements; several single statements have far fewer than 1000 points, as the table shows.
+   "Sampled" means that the hypothesis is an infinite range of dimensions, tested at a few of them.
+
+   Failures seen while the scan was being built, all in the scan and none in a statement:
+   - 12 at Table 3: the first finite-difference method was unstable. It was replaced.
+   - 6 at Theorem asym (ii): the test asked for more than the theorem says. It now tests that the
+     fractions are positive and within 2/d of the phase integral of the limit.
+   - 1 at the matching for d = 3000: mismatch 4.4e-06 against the limit 1e-06, noise of the
+     integrator at relative tolerance 1e-11. At 1e-12 the mismatch is 2e-09. The limit was not changed.
+
+   Output of the final run:
+
+   profiles by shooting, d = 2..20
+     d=11: u(0)=22.367338865730, mismatch of Q'/Q at the junction 7.2e-08
+     d=12: u(0)=24.344670188355, mismatch of Q'/Q at the junction 5.3e-08
+   Theorem repair, Proposition cert: d = 11, 12, all delta up to the edge
+     d=11 Table 3 by finite differences: -1.1322 3.704836 -14.05291 -2153.368 -155.5372 -223.6635
+     d=11: the scan first fails near delta = 0.06117 (theorem: 0.01)
+     d=12 Table 3 by finite differences: -2.042264 7.361257 -24.87828 -3530.641 -376.9833 -302.2479
+     d=12: the scan first fails near delta = 0.02836 (theorem: 0.002)
+   Corollary range: d = 2..20
+   Lemma index: sectors for many delta, and random Jacobi matrices
+   identities (12)-(15), exact rational arithmetic
+   the well, d = 5..20 by shooting in r
+   Table 1, d = 10, 11, 12, 20 by shooting; 20, 40, 80 by matching
+   two-sided matching for large d
+     d=11: u(0)=22.367337, matching error 2e-12, a_c=0.70820, max S=0.1545050, y/9a^2 <= 0.181
+     d=12: u(0)=24.344668, matching error 3e-12, a_c=0.70569, max S=0.1539847, y/9a^2 <= 0.179
+     d=20: u(0)=40.230287, matching error 6e-12, a_c=0.69308, max S=0.1516901, y/9a^2 <= 0.169
+     d=40: u(0)=80.125503, matching error 9e-10, a_c=0.68136, max S=0.1499480, y/9a^2 <= 0.160
+     d=80: u(0)=160.065625, matching error 3e-11, a_c=0.67447, max S=0.1490591, y/9a^2 <= 0.155
+     d=160: u(0)=320.033551, matching error 2e-10, a_c=0.67070, max S=0.1486071, y/9a^2 <= 0.151
+     d=320: u(0)=640.016924, matching error 5e-12, a_c=0.66871, max S=0.1483786, y/9a^2 <= 0.150
+     d=640: u(0)=1280.008417, matching error 2e-10, a_c=0.66770, max S=0.1482636, y/9a^2 <= 0.149
+     d=999: u(0)=1998.005275, matching error 1e-08, a_c=0.66733, max S=0.1482222, y/9a^2 <= 0.149
+     d=1000: u(0)=2000.005281, matching error 2e-09, a_c=0.66733, max S=0.1482221, y/9a^2 <= 0.149, last negative degree of L1 45, lambda_* d = 44.3
+     d=1001: u(0)=2002.005268, matching error 8e-09, a_c=0.66733, max S=0.1482220, y/9a^2 <= 0.149, last negative degree of L1 46, lambda_* d = 44.4
+     d=1500: u(0)=3000.003367, matching error 2e-09, a_c=0.66711, max S=0.1481975, y/9a^2 <= 0.149, last negative degree of L1 68, lambda_* d = 66.5
+     d=2000: u(0)=4000.002306, matching error 2e-08, a_c=0.66700, max S=0.1481852, y/9a^2 <= 0.148, last negative degree of L1 90, lambda_* d = 88.7
+     d=3000: u(0)=6000.001240, matching error 2e-09, a_c=0.66689, max S=0.1481728, y/9a^2 <= 0.148, last negative degree of L1 134, lambda_* d = 133.0
+     d=5000: u(0)=9999.999817, matching error 9e-08, a_c=0.66680, max S=0.1481630, y/9a^2 <= 0.148, last negative degree of L1 223, lambda_* d = 221.7
+     d=7000: u(0)=13999.999496, matching error 1e-08, a_c=0.66676, max S=0.1481587, y/9a^2 <= 0.148, last negative degree of L1 311, lambda_* d = 310.3
+     d=10000: u(0)=19999.999160, matching error 2e-07, a_c=0.66673, max S=0.1481556, y/9a^2 <= 0.148, last negative degree of L1 444, lambda_* d = 443.3
+   Theorem asym (i): the chain of inequalities at 40 digits, d >= 1000
+   Theorem asym (iii): growth of (19), exact integers
+     h = 0.18343813, ln D/d at d = 100000: 0.18338339
+
+   profile                                          41 points    0 failures
+   thm:repair                                      704 points    0 failures
+   thm:repair (fewer conditions fail)               64 points    0 failures
+   prop:cert (zeros)                                28 points    0 failures
+   prop:cert (Table 3)                              12 points    0 failures
+   delta above the edge                              4 points    0 failures
+   cor:range (d <= 12 holds)                       385 points    0 failures
+   cor:range (d >= 13 fails)                        48 points    0 failures
+   lem:index (part 1)                              252 points    0 failures
+   lem:index (part 2, matrices)                    300 points    0 failures
+   identity (12)                                   200 points    0 failures
+   identity (13)                                   200 points    0 failures
+   identity (15)                                   200 points    0 failures
+   identity (14)                                   200 points    0 failures
+   bound for s_x                                   400 points    0 failures
+   identity for w_x                                200 points    0 failures
+   lem:below                                      1598 points    0 failures
+   Pohozaev                                       1598 points    0 failures
+   lem:T (y <= 4a-2a^2)                            923 points    0 failures
+   lem:onewell (one critical point)                 33 points    0 failures
+   lem:onewell (a_c > 1/2)                          33 points    0 failures
+   lem:onewell (14)                                 33 points    0 failures
+   lem:T (dT(1/4) < 6.68)                           33 points    0 failures
+   lem:T (16)                                      429 points    0 failures
+   prop:centrifugal                                128 points    0 failures
+   prop:centrifugal (one delta)                     96 points    0 failures
+   lem:onewell (a_c <= a_0)                        372 points    0 failures
+   Table 1                                          36 points    0 failures
+   max S > 4/27-8/(9d)                              17 points    0 failures
+   bound (18), sampled                              14 points    0 failures
+   lem:T (T(3/4) <= 61/d)                            8 points    0 failures
+   bound (17)                                        8 points    0 failures
+   proof of (i): a_c <= 3/4                          8 points    0 failures
+   thm:asym (i)                                     56 points    0 failures
+   proof of (iii), sampled                          24 points    0 failures
+   thm:asym (ii), sampled                           40 points    0 failures
+   chain (17) to (i)                               250 points    0 failures
+   chain at a=3/4                                  250 points    0 failures
+   thm:asym (iii), sampled                          14 points    0 failures
+   (19) and the count in (6)                         8 points    0 failures
+   total                                          9247 points    0 failures

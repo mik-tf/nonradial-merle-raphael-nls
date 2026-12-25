@@ -1,0 +1,9 @@
+d=13 ground state: u(0)=Q(0)^(4/d) in [0x1.a53190d2bdf7cp+4, 0x1.a53190d2bf69dp+4] ~ 26.3246010048019, width 2.10e-11
+  L1 l=0: R=45.6875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-3.7068139,-3.7067812] K12=[5.3576468,5.3577666] K22=[-7.210345,-7.2096903] det=[-1.980917,-1.9769729] ratio K11 1.1e+05 det -5e+02  FAIL
+  L1 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-38.430232,-38.429851] |K|/width 1e+05  OK
+  L1 l=2: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-5435.1841,-5435.1516] |K|/width 1.7e+05  OK
+  L1 l=3: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[41.445842,41.447157] K12=[-371.4943,-371.4934] K22=[2457.903,2457.9103] det=[-36138.149,-36133.962] K(al,1)=[-871.93663,-871.808] al=8.963 ratio 6.8e+03  OK
+  L2 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-393.17267,-393.17186] |K|/width 5e+05  OK
+  L2 l=2: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+NOT CERTIFIED d=13 delta 1/1000000, in [0x1.0c6f7a0b5ed8dp-20,0x1.0c6f7a0b5ed8ep-20]

@@ -1,0 +1,17 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+flags: -std=c99 -Wall -Wextra -msse2 -mfpmath=sse -mno-fma -ffp-contract=off -frounding-math -fno-fast-math -fno-builtin -fexcess-precision=standard
+7f3592982496039a06bc6167204d88f249716ff7721a84f0df97b3c840ce9a63  ivtm.h
+ad9aee114a43670bb43c69d4deb501e9ea51dd9e54646a335eb7a15a962ff176  repair_cert.c
+O0: FMA, hardware square root and x87 instructions: 0; libm links: 0
+O2: FMA, hardware square root and x87 instructions: 0; libm links: 0
+O0 == O2: outputs byte-identical (SHA-256 of each output below)
+94ff611a477d3d3ca20b646097e965a2dd76471803833d44916a87054c82fdd2  control_d13_1e-6.txt
+def61b8986d5f2a4b6fa9b47292e4c7d3bacf02277de4800695f42083cfcc89b  d11_1e-2.txt
+38e81d5730c35abd85579613e39fc1ee72f1c790b03a109915341cda5a11c096  d11_1e-6.txt
+a4d4bf9c271714b5b2158f5add754b05dcde13943420d36275c0cd4753e83788  d12_1e-6.txt
+3f6f52486926c0df0f85f6e13fe7ea55132000d5178a5108e971f8e94679796d  d12_2e-3.txt
+control_d13_1e-6.txt:NOT CERTIFIED d=13 delta 1/1000000, in [0x1.0c6f7a0b5ed8dp-20,0x1.0c6f7a0b5ed8ep-20]
+d11_1e-2.txt:CERTIFIED d=11: Spectral Property with the quadrupole condition holds with delta = 1/100, in [0x1.47ae147ae147ap-7,0x1.47ae147ae147bp-7] (L1 l >= 4 and L2 l >= 3 follow)
+d11_1e-6.txt:CERTIFIED d=11: Spectral Property with the quadrupole condition holds with delta = 1/1000000, in [0x1.0c6f7a0b5ed8dp-20,0x1.0c6f7a0b5ed8ep-20] (L1 l >= 4 and L2 l >= 3 follow)
+d12_1e-6.txt:CERTIFIED d=12: Spectral Property with the quadrupole condition holds with delta = 1/1000000, in [0x1.0c6f7a0b5ed8dp-20,0x1.0c6f7a0b5ed8ep-20] (L1 l >= 4 and L2 l >= 3 follow)
+d12_2e-3.txt:CERTIFIED d=12: Spectral Property with the quadrupole condition holds with delta = 1/500, in [0x1.0624dd2f1a9fbp-9,0x1.0624dd2f1a9fcp-9] (L1 l >= 4 and L2 l >= 3 follow)

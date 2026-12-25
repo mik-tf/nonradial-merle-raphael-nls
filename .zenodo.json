@@ -1,0 +1,31 @@
+{
+  "title": "The Merle-Raphaël Spectral Property beyond dimension ten: a sharp repair and the count of nonradial obstructions",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/nonradial-merle-raphael-nls",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>The proof by Merle and Raphaël of the log-log blow-up law for the mass-critical nonlinear Schrödinger equation in R^d uses a coercivity statement for two Schrödinger operators, the Spectral Property. For all functions it holds exactly for d &lt;= 10, and for radial functions exactly for d &lt;= 12. In dimensions 11 and 12 we prove that the property is restored, with explicit constants 1/100 and 1/500, if the real part is also required to be orthogonal to the quadrupole moments (y_i y_j - (delta_{ij}/d)|y|^2)Q of the ground state Q. These are (d-1)(d+2)/2 conditions, and no smaller number of additional linear conditions suffices. The proof in dimensions 11 and 12 uses a zero-libm IEEE-754 binary64 interval-arithmetic certificate with outward rounding and an independent 75-digit mpmath cross-check. For high dimensions we determine by hand, for both operators, which spherical harmonics carry negative directions: up to o(d), exactly the degrees l &lt;= lambda_* d with lambda_* = sqrt(8/27) - 1/2 = 0.0443..., and for d &gt;= 1000 every degree l &gt;= lambda_* d + 86 is free of them. The least number of linear conditions that restores the property grows as exp((h + o(1))d) with h = 0.1834...</p>",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "https://orcid.org/0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "nonlinear Schrödinger equation",
+    "mass-critical NLS",
+    "Merle-Raphaël spectral property",
+    "log-log blow-up",
+    "spherical harmonics",
+    "interval arithmetic"
+  ],
+  "language": "eng"
+}
