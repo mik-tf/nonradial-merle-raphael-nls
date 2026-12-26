@@ -2,7 +2,7 @@
 title: "What is missing from the Spectral Property above dimension ten?"
 description: "A plain-language companion introduction to a repair of the Merle-Raphaël Spectral Property in dimensions 11 and 12, and to the exponential growth of what is missing in high dimension"
 author: "Michaël Perreault"
-date: "2026-12-25"
+date: "2026-12-26"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -27,7 +27,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Nonlinear Schrödinger equation; self-focusing; blow-up; spectral property; spherical harmonics; interval arithmetic.
 
-*Version 1.0, 2026-12-25. This text is licensed under CC BY 4.0.*
+*Version 1.0.1, 2026-12-26. DOI: [10.5281/zenodo.25643735](https://doi.org/10.5281/zenodo.25643735). This text is licensed under CC BY 4.0.*
 
 # A wave that collapses {#sec.collapse}
 

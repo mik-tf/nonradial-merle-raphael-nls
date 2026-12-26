@@ -2,7 +2,7 @@
 title: "The Merle-Raphaël Spectral Property beyond dimension ten: a sharp repair and the count of nonradial obstructions"
 description: "The Merle-Raphaël Spectral Property fails for nonradial functions above dimension 10. We restore it in dimensions 11 and 12 with the minimal quadrupole conditions, and prove that the number of conditions needed in high dimension grows exponentially at a computed rate."
 author: "Michaël Perreault"
-date: "2026-12-25"
+date: "2026-12-26"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -29,7 +29,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Nonlinear Schrödinger equation, mass-critical, log-log blow-up, ground state, spectral property, spherical harmonics, computer-assisted proof, interval arithmetic.
 
-*Version 1.0, 2026-12-25. CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.0.1, 2026-12-26. DOI: [10.5281/zenodo.25643735](https://doi.org/10.5281/zenodo.25643735). CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -429,7 +429,7 @@ The compiler was gcc 13.3.0 with the options
 -fno-builtin -fexcess-precision=standard
 ```
 
-A disassembly shows no fused multiplication, no hardware square root and no x87 instruction, and no mathematical library function is linked. The SHA-256 sums of the programs and outputs are in `results/build_record.txt`. The code and data are archived at https://github.com/mik-tf/nonradial-merle-raphael-nls; the archived DOI is added in version 1.0.1. To repeat the computations, run
+A disassembly shows no fused multiplication, no hardware square root and no x87 instruction, and no mathematical library function is linked. The SHA-256 sums of the programs and outputs are in `results/build_record.txt`. The code and data are archived at https://github.com/mik-tf/nonradial-merle-raphael-nls (DOI: 10.5281/zenodo.25643735). To repeat the computations, run
 
 ```bash
 bash code/run_all.sh BUILD_DIR

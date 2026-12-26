@@ -2,7 +2,9 @@
 
 Michaël Perreault (ORCID 0009-0003-0017-7658), Independent researcher
 
-Version 1.0, 2026-12-25. (DOI to be added)
+Version 1.0.1, 2026-12-26. (DOI: [10.5281/zenodo.25643735](https://doi.org/10.5281/zenodo.25643735))
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643735.svg)](https://doi.org/10.5281/zenodo.25643735)
 
 We study what is missing from the Merle-Raphaël Spectral Property above dimension 10: a sharp quadrupole repair in dimensions 11 and 12, and the exact asymptotic count of nonradial obstructions in high dimension.
 
