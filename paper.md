@@ -25,7 +25,7 @@ header-includes:
 
 Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
-**Abstract.** The proof by Merle and Raphaël of the log-log blow-up law for the mass-critical nonlinear Schrödinger equation in $\mathbb R^d$ uses a coercivity statement for two Schrödinger operators, the Spectral Property. For all functions it is known to hold exactly for $d\le10$, and for radial functions exactly for $d\le12$. We study what is missing in between and beyond. In dimensions 11 and 12 we prove that the property is restored, with explicit constants $1/100$ and $1/500$, if the real part is also required to be orthogonal to the functions $(y_iy_j-\delta_{ij}|y|^2/d)Q$, where $Q$ is the ground state. These are $(d-1)(d+2)/2$ conditions, and no smaller number of additional linear conditions suffices. The proof uses interval arithmetic with outward rounding. For high dimensions we determine by hand, for both operators, which spherical harmonics carry negative directions: up to an error $o(d)$, exactly the degrees $\ell\le\lambda_*d$ with $\lambda_*=\sqrt{8/27}-1/2=0.0443\ldots$, which is positive. For $d\ge1000$ every degree $\ell\ge\lambda_*d+86$ is free of them. It follows that the least number of linear conditions that restores the property is $e^{(h+o(1))d}$ with $h=0.1834\ldots$, while the classical conditions number only $2(d+2)$. No symmetry of the equation is known to produce the quadrupole conditions, so the result in dimensions 11 and 12 is a statement about the quadratic forms and not a blow-up theorem.
+**Abstract.** The proof by Merle and Raphaël of the log-log blow-up law for the mass-critical nonlinear Schrödinger equation in $\mathbb R^d$ uses a coercivity statement for two Schrödinger operators, the Spectral Property. For all functions it is known to hold exactly for $d\le10$, and for radial functions exactly for $d\le12$. We study what is missing in between and beyond. In dimensions 11 and 12 we prove that the property is restored, with explicit constants $1/100$ and $1/500$, if the real part is also required to be orthogonal to the functions $(y_iy_j-\delta_{ij}|y|^2/d)Q$, where $Q$ is the ground state. These are $(d-1)(d+2)/2$ real conditions, and no smaller number of additional real linear conditions suffices. The proof uses interval arithmetic with outward rounding. For high dimensions we determine by hand, for both operators, which spherical harmonics carry negative directions: up to an error $o(d)$, exactly the degrees $\ell\le\lambda_*d$ with $\lambda_*=\sqrt{8/27}-1/2=0.0443\ldots$, which is positive. For $d\ge1000$ every degree $\ell\ge\lambda_*d+86$ is free of them. It follows that the least number of linear conditions that restores the property is $e^{(h+o(1))d}$ with $h=0.1834\ldots$, while the classical conditions number only $2(d+2)$. No symmetry of the equation is known to produce the quadrupole conditions, so the result in dimensions 11 and 12 is a statement about the quadratic forms and not a blow-up theorem.
 
 **Keywords.** Nonlinear Schrödinger equation, mass-critical, log-log blow-up, ground state, spectral property, spherical harmonics, computer-assisted proof, interval arithmetic.
 
@@ -59,7 +59,7 @@ They span a space of dimension $(d-1)(d+2)/2$, which is 65 for $d=11$ and 77 for
 \begin{theorem}[repair]\label{thm:repair}
 ```
 
-Let $d=11$ or $d=12$. All $\varepsilon\in H^1(\mathbb R^d)$ that satisfy (4) and (6) satisfy (5), with $\delta=1/100$ for $d=11$ and $\delta=1/500$ for $d=12$. If (6) is replaced by any family of fewer than $(d-1)(d+2)/2$ continuous linear conditions, then (5) fails for every $\delta>0$.
+Let $d=11$ or $d=12$. All $\varepsilon\in H^1(\mathbb R^d)$ that satisfy (4) and (6) satisfy (5), with $\delta=1/100$ for $d=11$ and $\delta=1/500$ for $d=12$. If (6) is replaced by any family of fewer than $(d-1)(d+2)/2$ continuous real-linear scalar conditions $\ell_k(\varepsilon)=0$ ($\ell_k:H^1(\mathbb R^d;\mathbb C)\to\mathbb R$), then (5) fails for every $\delta>0$.
 
 ```{=latex}
 \end{theorem}
@@ -87,7 +87,7 @@ id: cor-range
 label: PROVED
 -->
 
-**High dimension.** For $d\ge13$ more is missing, and we ask how much. A *sector* is the restriction of the form of $L_1$ or $L_2$ to functions $g(|y|)Y_\ell(y/|y|)$ with a fixed spherical harmonic of degree $\ell$. Let $N(d)$ be the least number of continuous linear conditions on $\varepsilon\in H^1$ under which (5) holds for some $\delta>0$. Put
+**High dimension.** For $d\ge13$ more is missing, and we ask how much. A *sector* is the restriction of the form of $L_1$ or $L_2$ to functions $g(|y|)Y_\ell(y/|y|)$ with a fixed spherical harmonic of degree $\ell$. Let $N(d)$ be the least number of continuous real-linear scalar conditions on $\varepsilon\in H^1(\mathbb R^d;\mathbb C)$ under which (5) holds for some $\delta>0$. Put
 $$\lambda_*=\sqrt{\tfrac8{27}}-\tfrac12=0.04433\ldots,\qquad h=(1+\lambda_*)\ln(1+\lambda_*)-\lambda_*\ln\lambda_*=0.18343\ldots\tag{7}$$
 
 ```{=latex}
@@ -133,7 +133,7 @@ For $f=g(r)Y_\ell$ with $g=r^{-(d-2)/2}\eta(x)$, $x=\ln r$, one has
 $$\frac{(L_if,f)}{\|Y_\ell\|^2}=\int_{-\infty}^\infty\Big[\eta_x^2+k_\ell^2\,\eta^2+r^2V_i\,\eta^2\Big]dx,\qquad k_\ell=\ell+\frac{d-2}2,\tag{9}$$
 and $\int|\nabla f|^2$ is the same expression without the potential. The form increases with $\ell$. Therefore, if a sector satisfies (5) without conditions, so do all higher ones, with the same $\delta$.
 
-*The lower bound in Theorem \ref{thm:repair}.* For $d\ge11$ there is a radial profile $g$ with $(L_1gY_2,gY_2)<0$ for each harmonic $Y_2$ of degree two [Ano26, Per26]. The functions $gY_2$ form a space of dimension $(d-1)(d+2)/2$ on which (4) holds and $L_1$ is negative. Fewer than that many linear conditions leave a nonzero element of this space, and (5) fails for it. $\square$
+*The lower bound in Theorem \ref{thm:repair}.* For $d\ge11$ there is a real radial profile $g$ with $(L_1gY_2,gY_2)<0$ for each real spherical harmonic $Y_2$ of degree two [Ano26, Per26]. As real perturbations $\varepsilon=\varepsilon_1$ (with $\varepsilon_2=0$), the functions $gY_2$ form a real subspace of dimension $(d-1)(d+2)/2$ on which (4) holds and $L_1$ is negative. Fewer than that many real-linear scalar conditions leave a nonzero element of this space, and (5) fails for it. $\square$
 
 # The well for every dimension $d\ge5$ {#sec.well}
 
@@ -246,7 +246,7 @@ id: lem-T
 label: PROVED
 -->
 
-*Proof of Lemma \ref{lem:T}.* For $a\le\frac12$ the bracket in (12) is negative, by $y>2a(m-a)$. So $y_x\le4(1-a)y$, that is $dy/da\le4(1-a)$, and $y\le4a-2a^2$. In particular $y\le\frac78$ at $a=\frac14$ and $y\le\frac32$ up to $a=\frac12$. The passage of $a$ from $\frac14$ to $\frac12$ therefore takes at least $\frac16$ in $x$. During it $4a\ge1$, $4(1-a)\le3$ and $T\ge T(\frac14)$, so (12) gives $y_x\le-\tau+3y$ with $\tau=dT(\frac14)$. Since $y>0$ at the end, $\tau<3\cdot\frac78/(1-e^{-1/2})<6.68$. Next, $d\ln T/da=2/y<1/(a(m-a))$ for $a<m$, and integration gives (16). For $d\ge1000$ we have $m\ge0.998$, and the factor in (16) at $a_0=\frac34$ is at most $9.1$; the product is less than $61$. $\square$
+*Proof of Lemma \ref{lem:T}.* For $a\le\frac12$ the bracket in (12) is negative, by $y>2a(m-a)$. So $y_x\le4(1-a)y$, that is $dy/da\le4(1-a)$, and $y\le4a-2a^2$. In particular $y\le\frac78$ at $a=\frac14$ and $y\le\frac32$ up to $a=\frac12$. The passage of $a$ from $\frac14$ to $\frac12$ therefore takes at least $\frac16$ in $x$. During it $4a\ge1$, $4(1-a)\le3$ and $T\ge T(\frac14)$, so (12) gives $y_x\le-\tau+3y$ with $\tau=dT(\frac14)$. Since $y>0$ at the end, $\tau<3\cdot\frac78/(1-e^{-1/2})<6.68$. Next, $d\ln T/da=2/y<1/(a(m-a))$ for $a<m$, and integration gives (16). For $d\ge1000$ we have $m\ge0.998$. Since both $\frac{m-1/4}{m-3/4}=1+\frac{1/2}{m-3/4}$ and $1/m$ decrease with $m$ for $m>\frac34$, the factor in (16) at $a_0=\frac34$ is largest at the limiting endpoint $m=0.998$, where it is about $9.08842$, hence at most $9.1$; the product with $6.68$ is less than $61$. $\square$
 
 *Proof of Theorem \ref{thm:asym} (i).* Let $d\ge1000$. At $a=\frac34$ we have $2T\le0.122$, while $(1-\frac4d)(2a-1)(3a-2)=\frac18(1-\frac4d)\ge0.1245$. By Lemma \ref{lem:onewell}, $a_c\le\frac34$, hence $T_c\le61/d$. The maximum of $a^2(1-a)$ is $\frac4{27}$, and (14) yields
 $$\max S\le\frac4{27}\Big(1-\frac4d\Big)+\frac{45.75}d.\tag{17}$$
@@ -268,14 +268,14 @@ Let $\lambda<\lambda_*$. Then $(\lambda+\frac12)^2<\frac8{27}$. By Lemma \ref{le
 $$D_\ell=\binom{d+\ell-1}\ell-\binom{d+\ell-3}{\ell-2},\tag{19}$$
 which increases with $\ell$. By Stirling's formula, $\ln D_\ell=d\,[(1+\theta)\ln(1+\theta)-\theta\ln\theta]+O(\ln d)$ for $\theta=\ell/d$ in a compact subset of $(0,\infty)$, and the bracket is increasing in $\theta$.
 
-*Lower bound.* Let $\lambda<\lambda_*$ and $\ell=\lfloor\lambda d\rfloor$. By (ii), $L_1$ is negative on a space of dimension at least $D_\ell$. If there are fewer conditions, they leave a nonzero element of it, and (5) fails. So $N(d)\ge D_{\lfloor\lambda d\rfloor}$. Now let $\lambda\to\lambda_*$.
+*Lower bound.* Let $\lambda<\lambda_*$ and $\ell=\lfloor\lambda d\rfloor$. By (ii), $L_1$ is negative on a real subspace of real perturbations $\varepsilon=\varepsilon_1$ ($\varepsilon_2=0$) of real dimension at least $D_\ell$. Fewer than $D_\ell$ real-linear scalar conditions leave a nonzero element of it, and (5) fails. So $N(d)\ge D_{\lfloor\lambda d\rfloor}$. Now let $\lambda\to\lambda_*$.
 
 *Upper bound.* By (i), the degrees $\ell\ge\lambda_*d+86$ need no condition. Let $\ell$ be smaller, and let $I$ be the interval of $x$ where $0.4\le a\le0.9$. By (16), $T=O(1/d)$ on $I$. By Lemma \ref{lem:onewell}, $a_c\in I$ for large $d$ and $S$ is monotone on each side of $I$. At $a=0.4$, (11) gives $S=0.096+O(1/d)$. At $a=0.9$ we are past the maximum, so $y\le2a(2a-1)$ and $S=0.081+O(1/d)$. Hence outside $I$ the coefficient of $\eta^2$ in (9) is at least $\big[\frac14-0.192-O(\frac1d)\big]d^2\ge0.05d^2$. On $I$ it is at least $\big[\frac14-\frac8{27}-O(\frac1d)\big]d^2\ge-0.06d^2$. By $y>2a(m-a)$ the length of $I$ is at most $\frac12\ln13.5+O(\frac1d)<1.4$. We require that $\eta$ is orthogonal on $I$ to the functions $\cos(k\pi(x-x_1)/|I|)$ with $(k\pi/|I|)^2\le0.12d^2$. There are at most $1+0.155d$ of them. Then $\int_I\eta_x^2\ge0.12d^2\int_I\eta^2$, and
 $$\int\Big[\eta_x^2+k_\ell^2\eta^2+r^2V_i\eta^2\Big]dx\ge\frac14\int\eta_x^2\,dx+(0.09-0.06)\,d^2\int_I\eta^2\,dx+0.05\,d^2\int_{I^c}\eta^2\,dx.$$
 Since $r^2e^{-r}$ is bounded and only finitely many $\ell$ occur, (5) holds for these $\ell$ with some $\delta>0$. The conditions are continuous on $H^1$, because $I$ corresponds to a bounded annulus. Their total number is at most
 $$2\,(1+0.155\,d)\sum_{\ell<\lambda_*d+86}D_\ell=e^{(h+o(1))d}.\qquad\square$$
 
-**Remark.** On compact sets of $a$, (11) and $T=O(1/d)$ lead in the limit to $a_x=2a(1-a)$, so $a=1/(1+e^{-2(x-x_0)})$. This says that $u$ is close to $2d\,(1+2r^2/d)^{-2}$ near the origin. The heights of the wells of $L_1$ and $L_2$ then agree to leading order, which is why both operators have the same $\lambda_*$.
+**Remark.** On compact sets of $a\in(0,1)$, (11) and $T=O(1/d)$ lead in the limit to $a_x=2a(1-a)$ and $S\to a^2(1-a)$, giving $a=1/(1+e^{-2(x-x_0)})$ up to an undetermined translation $x_0$ (which (11) alone does not fix, nor does it determine the prefactor of $u$). Since $r^2V_1=-2(1+4/d)d^2S$ and $r^2V_2=-2d^2S$, the wells of $L_1$ and $L_2$ agree to leading order $O(d^2)$, which is why both operators have the same $\lambda_*$.
 
 **Numerical values.** Table 1 gives floating-point counts, which illustrate the theorem and are not used in any proof. For each operator, $\mu$ is the real value of $\ell$ at which the last negative direction disappears. It grows by about $0.0444$ per dimension, close to $\lambda_*$. The number of negative radial profiles is listed for $\ell=0,1,2,\ldots$
 
@@ -312,8 +312,9 @@ It remains to prove (5) under (4) and (6) for $d=11$, $\delta=\frac1{100}$ and $
 $$A=(1-\delta)(-\Delta)+V-\delta e^{-r}$$
 act on functions $r^\ell G(r)Y_\ell$. With $n=d+2\ell$, the equation $A(r^\ell GY_\ell)=r^\ell FY_\ell$ reads
 $$G''+\frac{n-1}rG'=\frac{V-\delta e^{-r}}{1-\delta}G-\frac F{1-\delta}.\tag{20}$$
-Let $\varphi$ be the solution for $F=0$ with $\varphi(0)=1$, $\varphi'(0)=0$. For each condition in the sector, with weight $F_j$ decaying exponentially, let $W_j$ be the solution of (20) that is regular at $0$ and decays like $r^{-(n-2)}$. It exists when $\varphi$ does not decay. Put
+Let $\varphi$ be the solution for $F=0$ with $\varphi(0)=1$, $\varphi'(0)=0$. To remove dependence on $Q(0)=u(0)^{d/4}$, define the normalized ground state $\widetilde Q=Q/Q(0)$ (so $\widetilde Q(0)=1$) and use the normalized radial weights $F_j$ listed in Table 2. For each condition in the sector, with weight $F_j$ decaying exponentially, let $W_j$ be the solution of (20) that is regular at $0$ and decays like $r^{-(n-2)}$. It exists when $\varphi$ does not decay. Put
 $$K_{ij}=\int_0^\infty W_iF_j\,r^{n-1}dr=\frac{(AW_i,W_j)}{\|Y_\ell\|^2}.$$
+Relative to the unnormalized weights $Q$, $\Lambda Q$, $\Lambda^2Q$, $Q'/r$ (so $F_j^{\mathrm{raw}}=Q(0)F_j$), linearity gives $W_j=W_j^{\mathrm{raw}}/Q(0)$, hence $K_{ij}=K_{ij}^{\mathrm{raw}}/Q(0)^2$ and, for $2\times2$ blocks, $\det K=\det K^{\mathrm{raw}}/Q(0)^4$, where $Q(0)^2=u(0)^{d/2}$ (about $2.6477608\times10^7$ for $d=11$ and $2.0817251\times10^8$ for $d=12$). Dividing each weight by the positive constant $Q(0)$ preserves the orthogonal complement $\ker(\cdot,F_j)$, all signs of $K$ and $\det K$, the linear combination coefficient $\alpha$, and the repair constants $\delta$.
 
 ```{=latex}
 \begin{lemma}[index, {[Per26]}]\label{lem:index}
@@ -336,7 +337,7 @@ label: PROVED
 \begin{proposition}[computer-assisted]\label{prop:cert}
 ```
 
-For $d=11$, $\delta=\frac1{100}$ and for $d=12$, $\delta=\frac1{500}$, the numbers of zeros in Table 2 are upper bounds, $\varphi$ does not tend to zero in any row, and the numbers in Table 3 lie in the intervals given there.
+For $d=11$, $\delta=\frac1{100}$ and for $d=12$, $\delta=\frac1{500}$, the numbers of zeros in Table 2 are upper bounds, $\varphi$ does not tend to zero in any row, and under the normalized weights $F_j$ of Table 2 (so $K=K^{\mathrm{raw}}/Q(0)^2$ and $\det K=\det K^{\mathrm{raw}}/Q(0)^4$) the numbers in Table 3 lie in the intervals given there.
 
 ```{=latex}
 \end{proposition}
@@ -354,19 +355,19 @@ Table 2 lists the sectors to be checked and the zero bounds of the proposition a
 \Needspace{14\baselineskip}
 ```
 
-| operator, $\ell$ | conditions | weights $F_j$ | zeros of $\varphi$ | needed |
+| operator, $\ell$ | conditions | normalized weights $F_j$ | zeros of $\varphi$ | needed |
 |:--------------|:-------------------|:-------------------|:--------------:|:-----------------------------|
-| $L_1$, 0 | $Q$, $\Lambda Q$ | $Q$, $\Lambda Q$ | 2 | $K$ negative definite |
-| $L_1$, 1 | $yQ$ | $Q$ | 1 | $K<0$ |
-| $L_1$, 2 | (6) | $Q$ | 1 | $K<0$ |
+| $L_1$, 0 | $Q$, $\Lambda Q$ | $\widetilde Q$, $\Lambda\widetilde Q$ | 2 | $K$ negative definite |
+| $L_1$, 1 | $yQ$ | $\widetilde Q$ | 1 | $K<0$ |
+| $L_1$, 2 | (6) | $\widetilde Q$ | 1 | $K<0$ |
 | $L_1$, 3 | none | none | 0 | nothing |
-| $L_2$, 0 | $\Lambda Q$, $\Lambda^2Q$ | $\Lambda Q$, $\Lambda^2Q$ | 1 | $K<0$ in one direction |
-| $L_2$, 1 | $\nabla Q$ | $Q'/r$ | 1 | $K<0$ |
+| $L_2$, 0 | $\Lambda Q$, $\Lambda^2Q$ | $\Lambda\widetilde Q$, $\Lambda^2\widetilde Q$ | 1 | $K<0$ in one direction |
+| $L_2$, 1 | $\nabla Q$ | $\widetilde Q'/r$ | 1 | $K<0$ |
 | $L_2$, 2 | none | none | 0 | nothing |
 
-: The sectors to be checked. The bounds for the zeros are the same in both dimensions. In this table $y$ is again a point of $\mathbb R^d$.
+: The sectors to be checked. The radial weights $F_j$ use $\widetilde Q=Q/Q(0)$ ($\widetilde Q(0)=1$), matching `repair_cert.c` and `crosscheck_mpmath.py`. The bounds for the zeros are the same in both dimensions. In this table $y$ is again a point of $\mathbb R^d$.
 
-Table 3 gives the certified interval enclosures for the entries and determinants of $K$ in each constrained sector of Table 2, with all printed decimal end points rounded outward.
+Table 3 gives the certified interval enclosures for the entries and determinants of $K$ (that is, $K^{\mathrm{raw}}/Q(0)^2$ and $\det K^{\mathrm{raw}}/Q(0)^4$ under the normalized weights $F_j$ of Table 2) in each constrained sector, with all printed decimal end points rounded outward.
 
 ```{=latex}
 \Needspace{13\baselineskip}
@@ -381,7 +382,7 @@ Table 3 gives the certified interval enclosures for the entries and determinants
 | $L_2$, $\ell=0$: $K(\alpha,1)$ | $[-155.54397,\,-155.53052]$ | $[-377.00068,\,-376.96599]$ |
 | $L_2$, $\ell=1$: $K$ | $[-223.66389,\,-223.66314]$ | $[-302.24839,\,-302.24745]$ |
 
-: Certified enclosures. $K(\alpha,1)$ is the value of $K$ on $\alpha W_1+W_2$, with $\alpha\approx7.721$ for $d=11$ and $\alpha\approx8.573$ for $d=12$. The end points are rounded outward.
+: Certified enclosures under the normalized weights $\widetilde Q=Q/Q(0)$ of Table 2 (enclosing $K^{\mathrm{raw}}/Q(0)^2$ and $\det K^{\mathrm{raw}}/Q(0)^4$, where $Q(0)^2=u(0)^{d/2}$). $K(\alpha,1)$ is the value of $K$ on $\alpha W_1+W_2$, with $\alpha\approx7.721$ for $d=11$ and $\alpha\approx8.573$ for $d=12$. The end points are rounded outward.
 
 *Proof of Proposition \ref{prop:cert}.* The program `repair_cert.c` encloses all these quantities in interval arithmetic and decides every inequality, as described below. Its output is the certificate. $\square$
 

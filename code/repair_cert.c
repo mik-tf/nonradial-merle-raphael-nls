@@ -9,7 +9,7 @@
  * W_i: solution of A W_i = f_i decaying at infinity (finite energy);
  * K_ij = <W_i, f_j>.  If the span of some z combinations of the W_i has negative
  * definite K then A >= 0 on the orthogonal complement of the f_i.
- * weights F by type: 0: Q (f = Q, r Q, r^2 Q for l = 0, 1, 2), 1: LamQ, 2: Lam^2 Q, 3: Q'/r (f = Q', l = 1)
+ * weights F/Q(0) by type: 0: Q/Q(0) (f = (Q, r Q, r^2 Q)/Q(0) for l = 0, 1, 2), 1: LamQ/Q(0), 2: Lam^2 Q/Q(0), 3: (Q'/r)/Q(0) (f = Q'/Q(0), l = 1)
  * usage: repair_cert d del_num del_den */
 #include "ivtm.h"
 #define MAXP 64
@@ -45,7 +45,9 @@ static void tails(double R, double u, double b, double g, double kap, int D, int
         for (i = 0; i < MAXP; i++) av[i] = 0.0;
         av[1] = c0; av[2] = c1; av[3] = c2; tF[j] = hi(om) * b * tail_int(av, 3, m, R, kap);
         for (i = 0; i < MAXP; i++) av[i] = 0.0;
-        k = D == 2 ? D : D - 1; av[k] = c0; av[k + 1] = c1; av[k + 2] = c2;
+        k = D == 2 ? D : D - 1;
+        if (k + 2 >= MAXP) die("tail array overflow");
+        av[k] = c0; av[k + 1] = c1; av[k + 2] = c2;
         tK[j] = b * tail_int(av, k + 2, m, R, kap); if (D == 2) tK[j] = tK[j] / R;
     }
 }
@@ -65,7 +67,7 @@ static int channel(int typ, int l) {
         if (!tln && (T.r >= 14.0 || wid(lget(&T.L, 1)) > 1e-6)) tail_build(&T, 1.0 / 64.0, 64 * 40);
         if (tln && tlj == 64 * 36) break;                                    /* the last cells lack a sharp w */
         cell_step(&T, &U, &P); w = R0 == 0.0 ? D - 1 : 0;
-        B = flow_exp(P); Be = Bv; Bv = mul(Bv, tend(&B));                    /* Q = Be B */
+        B = flow_exp(P); Be = Bv; Bv = mul(Bv, tend(&B));                    /* Q/Q(0) = Be B */
         E = flow_exp(tcon(pt(-1.0))); I = E; E = tscl(Gv, E); Gv = mul(Gv, tend(&I));
         Z = tmul(TR, P);
         V = tscl(om, tsub(tscl(c, tmul(Z, U)), tscl(dl, E)));
@@ -190,8 +192,12 @@ static int channel(int typ, int l) {
     printf("%s\n", ok ? "  OK" : "  FAIL"); return ok;
 }
 static __attribute__((noinline)) int real_main(int argc, char **argv) {
-    int ok = 1; if (argc != 4) return 2;
-    DIM = atoi(argv[1]); Del = rat(atoi(argv[2]), atoi(argv[3])); A0u = ground(1); setvbuf(stdout, 0, _IOLBF, 0);
+    int ok = 1;
+    setvbuf(stdout, 0, _IOLBF, 0);
+    if (argc != 4) return 2;
+    DIM = atoi(argv[1]);
+    if (DIM < 2 || DIM + 7 >= MAXP) die("dimension out of range");
+    Del = rat(atoi(argv[2]), atoi(argv[3])); A0u = ground(1);
     ok &= channel(1, 0); ok &= channel(1, 1); ok &= channel(1, 2); ok &= channel(1, 3);
     ok &= channel(2, 0); ok &= channel(2, 1); ok &= channel(2, 2);
     round_check();
