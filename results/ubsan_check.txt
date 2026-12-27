@@ -1,0 +1,148 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+ubsan_flags: -std=c99 -Wall -Wextra -Werror -msse2 -mfpmath=sse -mno-fma -ffp-contract=off -frounding-math -fno-fast-math -fno-builtin -fexcess-precision=standard -fsanitize=undefined -fno-sanitize-recover=all -g
+UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
+7f3592982496039a06bc6167204d88f249716ff7721a84f0df97b3c840ce9a63  code/ivtm.h
+c13443f8f6b4f19707598cececa4d5b3d0d42a1aaa0ad57148b14c0c196256c4  code/repair_cert.c
+=== COMPILE O0 ===
+compile_O0=ok
+=== COMPILE O2 ===
+compile_O2=ok
+=== PUBLISHED AND CONTROL CASES (O0 and O2) ===
+--- [O0] d11_1e-2 (args: 11 1 100) rc=0 (expected=0) ---
+d=11 ground state: u(0)=Q(0)^(4/d) in [0x1.65e09eb7eefbdp+4, 0x1.65e09eb7f21e5p+4] ~ 22.3673388657478, width 4.56e-11
+  L1 l=0: R=45.1875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-1.1322012,-1.132198] K12=[0.93038481,0.93039755] K22=[-4.036835,-4.0367665] det=[3.7047797,3.7048931] ratio K11 3.7e+05 det 3.3e+04  OK
+  L1 l=1: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-14.052921,-14.052902] |K|/width 8e+05  OK
+  L1 l=2: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-2153.3739,-2153.363] |K|/width 2e+05  OK
+  L1 l=3: R=45.1875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[8.3603645,8.3605426] K12=[-64.549799,-64.549673] K22=[342.84057,342.84148] det=[-1300.4043,-1300.3195] K(al,1)=[-155.54397,-155.53052] al=7.721 ratio 1.2e+04  OK
+  L2 l=1: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-223.66389,-223.66314] |K|/width 3e+05  OK
+  L2 l=2: R=45.1875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+CERTIFIED d=11: Spectral Property with the quadrupole condition holds with delta = 1/100, in [0x1.47ae147ae147ap-7,0x1.47ae147ae147bp-7] (L1 l >= 4 and L2 l >= 3 follow)
+--- [O0] d11_1e-6 (args: 11 1 1000000) rc=0 (expected=0) ---
+d=11 ground state: u(0)=Q(0)^(4/d) in [0x1.65e09eb7eefbdp+4, 0x1.65e09eb7f21e5p+4] ~ 22.3673388657478, width 4.56e-11
+  L1 l=0: R=45.1875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-1.1703175,-1.1703146] K12=[0.85997713,0.8599891] K22=[-4.3259452,-4.3258785] det=[4.3230576,4.3231685] ratio K11 4.2e+05 det 3.9e+04  OK
+  L1 l=1: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-14.588824,-14.588806] |K|/width 8.5e+05  OK
+  L1 l=2: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-4167.0942,-4167.0729] |K|/width 2e+05  OK
+  L1 l=3: R=45.1875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[6.6775807,6.6777455] K12=[-56.66194,-56.661862] K22=[301.77202,301.77261] det=[-1195.4683,-1195.4059] K(al,1)=[-179.02716,-179.0134] al=8.485 ratio 1.3e+04  OK
+  L2 l=1: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-660.47066,-660.46807] |K|/width 2.6e+05  OK
+  L2 l=2: R=45.1875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+CERTIFIED d=11: Spectral Property with the quadrupole condition holds with delta = 1/1000000, in [0x1.0c6f7a0b5ed8dp-20,0x1.0c6f7a0b5ed8ep-20] (L1 l >= 4 and L2 l >= 3 follow)
+--- [O0] d12_2e-3 (args: 12 1 500) rc=0 (expected=0) ---
+d=12 ground state: u(0)=Q(0)^(4/d) in [0x1.8583c4e32edf8p+4, 0x1.8583c4e33005ep+4] ~ 24.344670188364, width 1.67e-11
+  L1 l=0: R=45.6875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-2.0422687,-2.0422601] K12=[2.1500857,2.1501188] K22=[-5.8681832,-5.8680024] det=[7.3609766,7.3615376] ratio K11 2.4e+05 det 1.3e+04  OK
+  L1 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-24.878312,-24.878241] |K|/width 3.5e+05  OK
+  L1 l=2: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-3530.6496,-3530.6316] |K|/width 2e+05  OK
+  L1 l=3: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[16.667811,16.668206] K12=[-142.88686,-142.88662] K22=[847.91432,847.9161] det=[-6283.7762,-6283.3467] K(al,1)=[-377.00068,-376.96599] al=8.573 ratio 1.1e+04  OK
+  L2 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-302.24839,-302.24745] |K|/width 3.2e+05  OK
+  L2 l=2: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+CERTIFIED d=12: Spectral Property with the quadrupole condition holds with delta = 1/500, in [0x1.0624dd2f1a9fbp-9,0x1.0624dd2f1a9fcp-9] (L1 l >= 4 and L2 l >= 3 follow)
+--- [O0] d12_1e-6 (args: 12 1 1000000) rc=0 (expected=0) ---
+d=12 ground state: u(0)=Q(0)^(4/d) in [0x1.8583c4e32edf8p+4, 0x1.8583c4e33005ep+4] ~ 24.344670188364, width 1.67e-11
+  L1 l=0: R=45.6875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-2.059426,-2.0594175] K12=[2.1169231,2.1169559] K22=[-5.9985511,-5.9983712] det=[7.871649,7.8722081] ratio K11 2.5e+05 det 1.4e+04  OK
+  L1 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-25.211933,-25.211863] |K|/width 3.6e+05  OK
+  L1 l=2: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-3832.8513,-3832.8316] |K|/width 2e+05  OK
+  L1 l=3: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[15.789259,15.789647] K12=[-138.16704,-138.16684] K22=[820.39279,820.39433] det=[-6136.7363,-6136.3396] K(al,1)=[-388.66525,-388.63059] al=8.751 ratio 1.1e+04  OK
+  L2 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-335.12677,-335.12567] |K|/width 3.1e+05  OK
+  L2 l=2: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+CERTIFIED d=12: Spectral Property with the quadrupole condition holds with delta = 1/1000000, in [0x1.0c6f7a0b5ed8dp-20,0x1.0c6f7a0b5ed8ep-20] (L1 l >= 4 and L2 l >= 3 follow)
+--- [O0] control_d13_1e-6 (args: 13 1 1000000) rc=1 (expected=1) ---
+d=13 ground state: u(0)=Q(0)^(4/d) in [0x1.a53190d2bdf7cp+4, 0x1.a53190d2bf69dp+4] ~ 26.3246010048019, width 2.10e-11
+  L1 l=0: R=45.6875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-3.7068139,-3.7067812] K12=[5.3576468,5.3577666] K22=[-7.210345,-7.2096903] det=[-1.980917,-1.9769729] ratio K11 1.1e+05 det -5e+02  FAIL
+  L1 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-38.430232,-38.429851] |K|/width 1e+05  OK
+  L1 l=2: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-5435.1841,-5435.1516] |K|/width 1.7e+05  OK
+  L1 l=3: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[41.445842,41.447157] K12=[-371.4943,-371.4934] K22=[2457.903,2457.9103] det=[-36138.149,-36133.962] K(al,1)=[-871.93663,-871.808] al=8.963 ratio 6.8e+03  OK
+  L2 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-393.17267,-393.17186] |K|/width 5e+05  OK
+  L2 l=2: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+NOT CERTIFIED d=13 delta 1/1000000, in [0x1.0c6f7a0b5ed8dp-20,0x1.0c6f7a0b5ed8ep-20]
+--- [O2] d11_1e-2 (args: 11 1 100) rc=0 (expected=0) ---
+d=11 ground state: u(0)=Q(0)^(4/d) in [0x1.65e09eb7eefbdp+4, 0x1.65e09eb7f21e5p+4] ~ 22.3673388657478, width 4.56e-11
+  L1 l=0: R=45.1875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-1.1322012,-1.132198] K12=[0.93038481,0.93039755] K22=[-4.036835,-4.0367665] det=[3.7047797,3.7048931] ratio K11 3.7e+05 det 3.3e+04  OK
+  L1 l=1: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-14.052921,-14.052902] |K|/width 8e+05  OK
+  L1 l=2: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-2153.3739,-2153.363] |K|/width 2e+05  OK
+  L1 l=3: R=45.1875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[8.3603645,8.3605426] K12=[-64.549799,-64.549673] K22=[342.84057,342.84148] det=[-1300.4043,-1300.3195] K(al,1)=[-155.54397,-155.53052] al=7.721 ratio 1.2e+04  OK
+  L2 l=1: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-223.66389,-223.66314] |K|/width 3e+05  OK
+  L2 l=2: R=45.1875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+CERTIFIED d=11: Spectral Property with the quadrupole condition holds with delta = 1/100, in [0x1.47ae147ae147ap-7,0x1.47ae147ae147bp-7] (L1 l >= 4 and L2 l >= 3 follow)
+--- [O2] d11_1e-6 (args: 11 1 1000000) rc=0 (expected=0) ---
+d=11 ground state: u(0)=Q(0)^(4/d) in [0x1.65e09eb7eefbdp+4, 0x1.65e09eb7f21e5p+4] ~ 22.3673388657478, width 4.56e-11
+  L1 l=0: R=45.1875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-1.1703175,-1.1703146] K12=[0.85997713,0.8599891] K22=[-4.3259452,-4.3258785] det=[4.3230576,4.3231685] ratio K11 4.2e+05 det 3.9e+04  OK
+  L1 l=1: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-14.588824,-14.588806] |K|/width 8.5e+05  OK
+  L1 l=2: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-4167.0942,-4167.0729] |K|/width 2e+05  OK
+  L1 l=3: R=45.1875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[6.6775807,6.6777455] K12=[-56.66194,-56.661862] K22=[301.77202,301.77261] det=[-1195.4683,-1195.4059] K(al,1)=[-179.02716,-179.0134] al=8.485 ratio 1.3e+04  OK
+  L2 l=1: R=45.1875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-660.47066,-660.46807] |K|/width 2.6e+05  OK
+  L2 l=2: R=45.1875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+CERTIFIED d=11: Spectral Property with the quadrupole condition holds with delta = 1/1000000, in [0x1.0c6f7a0b5ed8dp-20,0x1.0c6f7a0b5ed8ep-20] (L1 l >= 4 and L2 l >= 3 follow)
+--- [O2] d12_2e-3 (args: 12 1 500) rc=0 (expected=0) ---
+d=12 ground state: u(0)=Q(0)^(4/d) in [0x1.8583c4e32edf8p+4, 0x1.8583c4e33005ep+4] ~ 24.344670188364, width 1.67e-11
+  L1 l=0: R=45.6875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-2.0422687,-2.0422601] K12=[2.1500857,2.1501188] K22=[-5.8681832,-5.8680024] det=[7.3609766,7.3615376] ratio K11 2.4e+05 det 1.3e+04  OK
+  L1 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-24.878312,-24.878241] |K|/width 3.5e+05  OK
+  L1 l=2: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-3530.6496,-3530.6316] |K|/width 2e+05  OK
+  L1 l=3: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[16.667811,16.668206] K12=[-142.88686,-142.88662] K22=[847.91432,847.9161] det=[-6283.7762,-6283.3467] K(al,1)=[-377.00068,-376.96599] al=8.573 ratio 1.1e+04  OK
+  L2 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-302.24839,-302.24745] |K|/width 3.2e+05  OK
+  L2 l=2: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+CERTIFIED d=12: Spectral Property with the quadrupole condition holds with delta = 1/500, in [0x1.0624dd2f1a9fbp-9,0x1.0624dd2f1a9fcp-9] (L1 l >= 4 and L2 l >= 3 follow)
+--- [O2] d12_1e-6 (args: 12 1 1000000) rc=0 (expected=0) ---
+d=12 ground state: u(0)=Q(0)^(4/d) in [0x1.8583c4e32edf8p+4, 0x1.8583c4e33005ep+4] ~ 24.344670188364, width 1.67e-11
+  L1 l=0: R=45.6875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-2.059426,-2.0594175] K12=[2.1169231,2.1169559] K22=[-5.9985511,-5.9983712] det=[7.871649,7.8722081] ratio K11 2.5e+05 det 1.4e+04  OK
+  L1 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-25.211933,-25.211863] |K|/width 3.6e+05  OK
+  L1 l=2: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-3832.8513,-3832.8316] |K|/width 2e+05  OK
+  L1 l=3: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[15.789259,15.789647] K12=[-138.16704,-138.16684] K22=[820.39279,820.39433] det=[-6136.7363,-6136.3396] K(al,1)=[-388.66525,-388.63059] al=8.751 ratio 1.1e+04  OK
+  L2 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-335.12677,-335.12567] |K|/width 3.1e+05  OK
+  L2 l=2: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+CERTIFIED d=12: Spectral Property with the quadrupole condition holds with delta = 1/1000000, in [0x1.0c6f7a0b5ed8dp-20,0x1.0c6f7a0b5ed8ep-20] (L1 l >= 4 and L2 l >= 3 follow)
+--- [O2] control_d13_1e-6 (args: 13 1 1000000) rc=1 (expected=1) ---
+d=13 ground state: u(0)=Q(0)^(4/d) in [0x1.a53190d2bdf7cp+4, 0x1.a53190d2bf69dp+4] ~ 26.3246010048019, width 2.10e-11
+  L1 l=0: R=45.6875, zeros of phi: [0,R] <= 2, tail <= 0; K11=[-3.7068139,-3.7067812] K12=[5.3576468,5.3577666] K22=[-7.210345,-7.2096903] det=[-1.980917,-1.9769729] ratio K11 1.1e+05 det -5e+02  FAIL
+  L1 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-38.430232,-38.429851] |K|/width 1e+05  OK
+  L1 l=2: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-5435.1841,-5435.1516] |K|/width 1.7e+05  OK
+  L1 l=3: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+  L2 l=0: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K11=[41.445842,41.447157] K12=[-371.4943,-371.4934] K22=[2457.903,2457.9103] det=[-36138.149,-36133.962] K(al,1)=[-871.93663,-871.808] al=8.963 ratio 6.8e+03  OK
+  L2 l=1: R=45.6875, zeros of phi: [0,R] <= 1, tail <= 0; K = [-393.17267,-393.17186] |K|/width 5e+05  OK
+  L2 l=2: R=45.6875, zeros of phi: [0,R] <= 0, tail <= 0; index 0, form >= 0  OK
+NOT CERTIFIED d=13 delta 1/1000000, in [0x1.0c6f7a0b5ed8dp-20,0x1.0c6f7a0b5ed8ep-20]
+O0 == O2 UBSan published/control outputs: byte-identical
+UBSan outputs == results/cases/*.txt: byte-identical
+=== BOUNDARY, OVERFLOW, AND MALFORMED INPUT TESTS (O0 and O2) ===
+[O0] d=1                        rc=1 (expected=1) | CERTIFICATE FAILED: dimension out of range
+[O0] d=57                       rc=1 (expected=1) | CERTIFICATE FAILED: dimension out of range
+[O0] d=100                      rc=1 (expected=1) | CERTIFICATE FAILED: dimension out of range
+[O0] d=-5                       rc=1 (expected=1) | CERTIFICATE FAILED: dimension out of range
+[O0] d=INT_MAX                  rc=1 (expected=1) | CERTIFICATE FAILED: dimension out of range
+[O0] d=INT_MAX+1                rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O0] d=INT_MIN-1                rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O0] d=LONG_MAX+1               rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O0] d=trailing_junk            rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O0] num=trailing_junk          rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O0] den=trailing_junk          rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O0] d=trailing_space           rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O0] d=empty                    rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O0] num=INT_MAX+1              rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O0] den=LONG_MAX+1             rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O0] den=0                      rc=1 (expected=1) | CERTIFICATE FAILED: division by an interval containing 0
+[O0] argc=3                     rc=2 (expected=2) | 
+[O2] d=1                        rc=1 (expected=1) | CERTIFICATE FAILED: dimension out of range
+[O2] d=57                       rc=1 (expected=1) | CERTIFICATE FAILED: dimension out of range
+[O2] d=100                      rc=1 (expected=1) | CERTIFICATE FAILED: dimension out of range
+[O2] d=-5                       rc=1 (expected=1) | CERTIFICATE FAILED: dimension out of range
+[O2] d=INT_MAX                  rc=1 (expected=1) | CERTIFICATE FAILED: dimension out of range
+[O2] d=INT_MAX+1                rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O2] d=INT_MIN-1                rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O2] d=LONG_MAX+1               rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O2] d=trailing_junk            rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O2] num=trailing_junk          rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O2] den=trailing_junk          rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O2] d=trailing_space           rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O2] d=empty                    rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O2] num=INT_MAX+1              rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O2] den=LONG_MAX+1             rc=1 (expected=1) | CERTIFICATE FAILED: invalid integer argument
+[O2] den=0                      rc=1 (expected=1) | CERTIFICATE FAILED: division by an interval containing 0
+[O2] argc=3                     rc=2 (expected=2) | 
+SUMMARY: 0 UBSan errors; all published, control, boundary, overflow, and malformed-input checks passed at -O0 and -O2.

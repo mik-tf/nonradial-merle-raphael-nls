@@ -11,6 +11,8 @@
  * definite K then A >= 0 on the orthogonal complement of the f_i.
  * weights F/Q(0) by type: 0: Q/Q(0) (f = (Q, r Q, r^2 Q)/Q(0) for l = 0, 1, 2), 1: LamQ/Q(0), 2: Lam^2 Q/Q(0), 3: (Q'/r)/Q(0) (f = Q'/Q(0), l = 1)
  * usage: repair_cert d del_num del_den */
+#include <errno.h>
+#include <limits.h>
 #include "ivtm.h"
 #define MAXP 64
 static iv Del; /* encloses del_num/del_den */ static iv A0u; static int verbose = 1;
@@ -191,13 +193,22 @@ static int channel(int typ, int l) {
     }
     printf("%s\n", ok ? "  OK" : "  FAIL"); return ok;
 }
+static int parse_int(const char *s) {
+    char *end; long v;
+    if (!s || !*s) die("invalid integer argument");
+    errno = 0; v = strtol(s, &end, 10);
+    if (errno != 0 || end == s || *end != '\0' || v < INT_MIN || v > INT_MAX) die("invalid integer argument");
+    return (int)v;
+}
 static __attribute__((noinline)) int real_main(int argc, char **argv) {
-    int ok = 1;
+    int ok = 1, num, den;
     setvbuf(stdout, 0, _IOLBF, 0);
     if (argc != 4) return 2;
-    DIM = atoi(argv[1]);
-    if (DIM < 2 || DIM + 7 >= MAXP) die("dimension out of range");
-    Del = rat(atoi(argv[2]), atoi(argv[3])); A0u = ground(1);
+    DIM = parse_int(argv[1]);
+    if (DIM < 2 || DIM >= MAXP - 7) die("dimension out of range");
+    num = parse_int(argv[2]);
+    den = parse_int(argv[3]);
+    Del = rat((double)num, (double)den); A0u = ground(1);
     ok &= channel(1, 0); ok &= channel(1, 1); ok &= channel(1, 2); ok &= channel(1, 3);
     ok &= channel(2, 0); ok &= channel(2, 1); ok &= channel(2, 2);
     round_check();
